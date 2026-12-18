@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-6 text-center">
+        <img id="mainImg" src="/static/uploads/{{p.img}}" class="img-fluid rounded border border-warning shadow-lg mb-3">
+        <div class="d-flex gap-2 justify-content-center overflow-auto py-2">
+            {% for img in images %}
+            <img src="/static/uploads/{{p.fold}}/{{img}}" style="height:70px; cursor:pointer; object-fit: cover;" 
+                 onclick="document.getElementById('mainImg').src=this.src" class="rounded border border-secondary img-thumbnail bg-dark">
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <h1 class="text-warning fw-bold mb-3">{{p.title}}</h1>
+        <h2 class="mb-4">{{p.price}} ₴</h2>
+        <div class="bg-dark p-4 rounded border border-secondary shadow">
+            <h6 class="text-warning border-bottom pb-2">ТЕХНІЧНІ ХАРАКТЕРИСТИКИ:</h6>
+            <pre style="color:#ccc; white-space:pre-wrap; font-family: 'Consolas', monospace; font-size: 0.95rem;">{{p.desc}}</pre>
+        </div>
+        <a href="/checkout/{{p.id}}" class="btn btn-warning btn-lg w-100 mt-4 py-3 shadow">🚀 КУПИТИ ЗАРАЗ</a>
+    </div>
+</div>
+{% endblock %}

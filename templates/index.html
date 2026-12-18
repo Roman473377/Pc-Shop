@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <form action="/" method="GET" class="d-flex">
+            <input type="text" name="search" class="form-control me-2" placeholder="Пошук ПК...">
+            <button class="btn btn-warning">Знайти</button>
+        </form>
+    </div>
+    <div class="col-md-4">
+        <select class="form-select bg-dark text-white" onchange="location = this.value;">
+            <option value="/">Сортування</option>
+            <option value="/?sort=low">Від дешевих</option>
+            <option value="/?sort=high">Від дорогих</option>
+        </select>
+    </div>
+</div>
+
+<div class="row">
+    {% for i in items %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 p-2 text-center shadow-lg">
+            <img src="{{ url_for('static', filename='uploads/' + i.img) }}" class="card-img-top" style="height:220px; object-fit:contain">
+            <div class="card-body">
+                <h5 class="card-title text-warning">{{ i.title }}</h5>
+                <p class="text-secondary small">Код: {{ i.code }}</p>
+                <p class="fs-3 fw-bold">{{ i.price }} ₴</p>
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('add_to_cart', id=i.id) }}" class="btn btn-warning py-2">КУПИТИ</a>
+                    <a href="{{ url_for('product', id=i.id) }}" class="btn btn-outline-light btn-sm">Детальніше</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <h3 class="text-center mt-5 text-secondary">Комп'ютери в дорозі... Спробуйте інший запит.</h3>
+    {% endfor %}
+</div>
+{% endblock %}

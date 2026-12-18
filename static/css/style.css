@@ -1,0 +1,74 @@
+/* Структура для прилипаючого футера */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background-color: #0d0d0d !important;
+    color: #ffffff !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main-wrapper {
+    flex: 1 0 auto; /* Штовхає футер вниз */
+}
+
+footer {
+    flex-shrink: 0;
+    background-color: #000000 !important;
+    border-top: 1px solid #ffc107;
+    padding: 25px 0;
+    text-align: center;
+}
+
+/* Кольори тексту всюди */
+h1, h2, h3, h4, h5, h6, p, label, .table, .nav-link {
+    color: #ffffff !important;
+}
+
+.text-warning {
+    color: #ffc107 !important;
+}
+
+/* Картки товарів */
+.card {
+    background-color: #1a1a1a !important;
+    border: 1px solid #333 !important;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: #ffc107 !important;
+    transform: translateY(-5px);
+}
+
+/* Поля вводу (щоб бачити текст) */
+input, textarea, select {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-radius: 5px !important;
+}
+
+/* Таблиці в адмінці */
+.table {
+    background-color: #111 !important;
+    border-color: #444 !important;
+}
+
+.btn-warning {
+    font-weight: bold;
+    color: #000 !important;
+}
+
+.text-success {
+    color: #28a745 !important;
+    text-shadow: 0 0 20px rgba(40, 167, 69, 0.4);
+}
+
+.shadow-lg {
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.5)!important;
+}

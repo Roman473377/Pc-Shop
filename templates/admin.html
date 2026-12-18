@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .admin-box input::placeholder,
+    .admin-box textarea::placeholder {
+        color: #9ca3af !important;
+        opacity: 1 !important;
+    }
+    .admin-label {
+        color: #ffc107;
+        font-weight: 700;
+        font-size: 0.85rem;
+        margin-bottom: 4px;
+        display: block;
+    }
+    .admin-hint {
+        color: #adb5bd;
+        font-size: 0.78rem;
+        margin-top: 3px;
+        margin-bottom: 10px;
+    }
+</style>
+
+<div class="container-fluid mt-4 admin-box">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card bg-dark border-danger text-white mb-4 shadow">
+                <div class="card-header border-danger">
+                    <h4 class="mb-0 text-danger text-uppercase fw-bold">Додати новий ПК / Товар</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        <label for="prodTitle" class="admin-label">1. Назва моделі / товару</label>
+                        <input id="prodTitle" name="title"
+                               placeholder="Наприклад: Ryzen 5 5600 + RX 580 або Xeon X3440"
+                               class="form-control bg-black text-white border-secondary" required>
+                        <div class="admin-hint">Пиши коротку й зрозумілу назву, яку побачить покупець у каталозі.</div>
+
+                        <label for="prodPrice" class="admin-label">2. Ціна (у гривнях)</label>
+                        <input id="prodPrice" name="price" type="number" min="1"
+                               placeholder="Наприклад: 12500"
+                               class="form-control bg-black text-white border-secondary" required>
+                        <div class="admin-hint">Тільки число без «грн» і пробілів — ціна сама підтягнеться в кошик і суму.</div>
+
+                        <label for="prodCode" class="admin-label">3. Артикул / код позиції</label>
+                        <input id="prodCode" name="code"
+                               placeholder="Наприклад: PC-104 або GPU-580"
+                               class="form-control bg-black text-white border-secondary">
+                        <div class="admin-hint">Необов'язково, але зручно для обліку збірок і комплектуючих.</div>
+
+                        <label for="prodImgs" class="admin-label">4. Фотографії товару (можна кілька)</label>
+                        <input id="prodImgs" name="imgs" type="file" multiple accept="image/*"
+                               class="form-control bg-black text-white border-secondary" required>
+                        <div class="admin-hint">Перше фото стане головним у каталозі, решта — додатковими на сторінці товару.</div>
+
+                        <label for="prodDesc" class="admin-label">5. Технічні характеристики та опис</label>
+                        <textarea id="prodDesc" name="desc"
+                                  placeholder="CPU: ...&#10;GPU: ...&#10;RAM: ...&#10;SSD/HDD: ...&#10;PSU: ...&#10;Стан / тести:"
+                                  class="form-control bg-black text-white border-secondary" rows="5"></textarea>
+                        <div class="admin-hint">Сюди пиши конфіг, стан, тести та комплект — форматування зберігається.</div>
+
+                        <button type="submit" class="btn btn-danger w-100 fw-bold shadow-sm mt-2">
+                            ОПУБЛІКУВАТИ ТОВАР
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <h4 class="text-info mb-3 fw-bold">Наявні товари на сайті</h4>
+            <div class="list-group shadow">
+                {% for item in items %}
+                <div class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center mb-1">
+                    <div>
+                        <span class="fw-bold text-white">{{ item.title }}</span><br>
+                        <small class="text-warning fw-bold">{{ item.price }} ₴</small>
+                        {% if item.code %}
+                            <small class="text-secondary ms-2">[{{ item.code }}]</small>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a href="{{ url_for('edit_product', id=item.id) }}" class="btn btn-sm btn-outline-info" title="Редагувати">
+                            ✏️
+                        </a>
+                        <a href="{{ url_for('delete_product', id=item.id) }}"
+                           class="btn btn-sm btn-outline-danger"
+                           onclick="return confirm('Видалити цей ПК?')" title="Видалити">
+                            🗑
+                        </a>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-muted small">Товарів поки немає...</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="text-warning mb-0 text-uppercase fw-bold">Нові замовлення</h4>
+                <span class="badge bg-warning text-dark px-3 py-2 fw-bold">{{ orders|length }} замовлень</span>
+            </div>
+            <div class="table-responsive card bg-dark border-secondary p-2 shadow">
+                <table class="table table-dark table-hover mb-0 align-middle">
+                    <thead>
+                        <tr class="text-secondary small">
+                            <th>Клієнт</th>
+                            <th>Контакти</th>
+                            <th>Адреса доставки</th>
+                            <th>Товар</th>
+                            <th class="text-end">Сума</th>
+                            <th class="text-center">Дата</th>
+                            <th class="text-end">Дія</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for o in orders %}
+                        <tr>
+                            <td><span class="text-white fw-bold">{{ o.user_name }}</span></td>
+                            <td><span class="text-warning fw-bold">{{ o.phone }}</span></td>
+                            <td><small class="text-info">{{ o.address }}</small></td>
+                            <td><span class="badge bg-secondary text-wrap">{{ o.product_title }}</span></td>
+                            <td class="text-end"><span class="text-warning fw-bold">{{ o.total_price or 0 }} ₴</span></td>
+                            <td class="text-center"><small class="text-light fw-bold">{{ o.date.strftime('%d.%m %H:%M') }}</small></td>
+                            <td class="text-end">
+                                <a href="{{ url_for('delete_order', id=o.id) }}"
+                                   class="btn btn-sm btn-danger shadow-sm"
+                                   onclick="return confirm('Видалити замовлення?')">
+                                   Видалити
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">Замовлень поки немає</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

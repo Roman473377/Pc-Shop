@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center pt-4 pb-5">
+    <form method="POST" class="col-md-5 card bg-dark text-white border border-warning p-4 shadow-lg">
+        <h3 class="text-center text-warning fw-bold mb-2">ВХІД В АКАУНТ</h3>
+        <p class="text-center text-secondary small mb-4">
+            Введіть email та пароль, вказані при реєстрації, щоб керувати замовленнями та оформлювати покупки.
+        </p>
+
+        <div class="mb-3">
+            <label for="loginEmail" class="form-label text-warning fw-bold">Пошта (Email)</label>
+            <input id="loginEmail" name="email" type="email"
+                   placeholder="Наприклад: client@gmail.com"
+                   class="form-control bg-black text-white border-secondary" required>
+            <div class="form-text text-secondary">Сюди пиши свою електронну пошту (логін для входу).</div>
+        </div>
+
+        <div class="mb-4">
+            <label for="loginPwd" class="form-label text-warning fw-bold">Пароль</label>
+            <input id="loginPwd" name="pwd" type="password"
+                   placeholder="Введіть ваш пароль"
+                   class="form-control bg-black text-white border-secondary" required>
+            <div class="form-text text-secondary">Пароль від акаунта (регістр символів має значення).</div>
+        </div>
+
+        <button type="submit" class="btn btn-warning fw-bold w-100 py-2">УВІЙТИ</button>
+
+        <p class="text-center mt-3 mb-0 small">
+            <span class="text-secondary">Ще немає акаунта?</span>
+            <a href="{{ url_for('reg') }}" class="text-warning text-decoration-none fw-bold">Зареєструватися</a>
+        </p>
+    </form>
+</div>
+{% endblock %}

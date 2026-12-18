@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center pt-4 pb-5">
+    <form method="POST" class="col-md-5 card bg-dark text-white border border-warning p-4 shadow-lg">
+        <h3 class="text-center text-warning fw-bold mb-2">РЕЄСТРАЦІЯ</h3>
+        <p class="text-center text-secondary small mb-4">
+            Створіть акаунт, щоб оформлювати замовлення під своїм ім'ям та залишати відгуки.
+        </p>
+
+        <div class="mb-3">
+            <label for="regName" class="form-label text-warning fw-bold">Ваше ім'я</label>
+            <input id="regName" name="name" type="text"
+                   placeholder="Наприклад: Олександр або Роман"
+                   class="form-control bg-black text-white border-secondary" required>
+            <div class="form-text text-secondary">Сюди пиши ім'я, під яким буде оформлюватися замовлення.</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="regEmail" class="form-label text-warning fw-bold">Електронна пошта (Email)</label>
+            <input id="regEmail" name="email" type="email"
+                   placeholder="Наприклад: name@gmail.com"
+                   class="form-control bg-black text-white border-secondary" required>
+            <div class="form-text text-secondary">Сюди пиши пошту — вона буде твоїм логіном для входу.</div>
+        </div>
+
+        <div class="mb-4">
+            <label for="regPwd" class="form-label text-warning fw-bold">Пароль</label>
+            <input id="regPwd" name="pwd" type="password" minlength="4"
+                   placeholder="Придумайте пароль (наприклад: PcMaster2026)"
+                   class="form-control bg-black text-white border-secondary" required>
+            <div class="form-text text-secondary">Сюди пиши пароль для входу в акаунт (не залишай порожнім).</div>
+        </div>
+
+        <button type="submit" class="btn btn-warning fw-bold w-100 py-2">СТВОРИТИ АКАУНТ</button>
+
+        <p class="text-center mt-3 mb-0 small">
+            <span class="text-secondary">Вже є акаунт?</span>
+            <a href="{{ url_for('login') }}" class="text-warning text-decoration-none fw-bold">Увійти</a>
+        </p>
+    </form>
+</div>
+{% endblock %}

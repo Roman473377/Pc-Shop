@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-warning border-bottom pb-3">📦 Мої замовлення</h2>
+    
+    {% if orders %}
+        <div class="row mt-3">
+            {% for o in orders %}
+            <div class="col-md-6 mb-3">
+                <div class="card bg-dark text-white border-secondary shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h5 class="card-title text-danger fw-bold">{{ o.product_title }}</h5>
+                            
+                            {% if o.status == 'Нове' %}
+                                <span class="badge bg-danger">Обробляється</span>
+                            {% elif o.status == 'В дорозі' %}
+                                <span class="badge bg-primary">Їде до вас 🚚</span>
+                            {% else %}
+                                <span class="badge bg-success">Виконано ✅</span>
+                            {% endif %}
+                        </div>
+                        
+                        <p class="card-text mb-1 small text-muted">Замовлення від: {{ o.date.strftime('%d.%m.%Y %H:%M') }}</p>
+                        <p class="card-text">📍 Адреса: <span class="text-info">{{ o.address }}</span></p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center mt-5">
+            <h3 class="text-muted">Замовлень поки немає. Час купити собі потужний ПК! 🖥️</h3>
+            <a href="/" class="btn btn-outline-warning mt-3 fw-bold">В КАТАЛОГ</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

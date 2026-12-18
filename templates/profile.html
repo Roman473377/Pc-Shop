@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-warning mb-4">Личный кабинет: {{ current_user.name }}</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card p-3 shadow-lg">
+            <h4 class="text-warning border-bottom pb-2">⭐ Избранные товары</h4>
+            {% if favs %}
+                {% for f in favs %}
+                <div class="d-flex align-items-center justify-content-between border-bottom border-secondary py-2">
+                    <span>{{ f.product.title }}</span>
+                    <a href="/product/{{ f.product.id }}" class="btn btn-sm btn-outline-warning">Смотреть</a>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted">У вас пока нет избранных товаров.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-3 shadow-lg">
+            <h4 class="text-info border-bottom pb-2">📦 Мои заказы</h4>
+            {% if orders %}
+                {% for o in orders %}
+                <div class="bg-dark p-2 mb-2 rounded border border-secondary">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ o.product_title }}</strong>
+                        <span class="badge bg-warning text-dark">ID товара: {{ o.product_id }}</span>
+                    </div>
+                    <small class="text-muted">Дата: {{ o.date.strftime('%d.%m.%Y') }}</small>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted">Вы еще ничего не заказывали.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

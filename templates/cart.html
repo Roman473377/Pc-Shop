@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* Специфические стили для оформления */
+    .form-label { color: #ffc107; font-weight: bold; font-size: 0.9rem; }
+    .checkout-section { 
+        background: #1a1a1a !important; 
+        border: 2px solid #ffc107 !important; 
+        border-radius: 15px; 
+    }
+    .cart-item-card { 
+        background: #333333 !important; 
+        border: 1px solid #444 !important; 
+        border-radius: 12px;
+    }
+    .form-control:focus {
+        background-color: #2b2b2b !important;
+        border-color: #ffc107 !important;
+        color: white !important;
+        box-shadow: 0 0 10px rgba(255, 193, 7, 0.2);
+    }
+</style>
+
+<div class="container py-4">
+    <h2 class="mb-4 fw-bold text-white">🛒 Твій кошик</h2>
+    
+    {% if items %}
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="pe-lg-3">
+                {% for item in items %}
+                <div class="card cart-item-card p-3 mb-3 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <img src="{{ url_for('static', filename='uploads/' + item.img) }}" 
+                                 width="80" height="80" class="rounded me-3" style="object-fit: contain; background: #444;">
+                            <div>
+                                <h5 class="mb-1 text-white fw-bold">{{ item.title }}</h5>
+                                <span class="text-warning fs-5 fw-bold">{{ item.price }} ₴</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                
+                <div class="mt-4">
+                    <a href="/clear_cart" class="btn btn-outline-danger btn-sm">🗑️ Очистити кошик</a>
+                    <a href="/" class="btn btn-outline-light btn-sm ms-2">⬅️ Повернутися до покупок</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card p-4 checkout-section shadow-lg">
+                <h4 class="text-warning fw-bold mb-4 text-center text-uppercase">Оформлення замовлення</h4>
+                <form action="/checkout" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Країна</label>
+                        <input type="text" class="form-control bg-dark text-white border-secondary" value="🇺🇦 УКРАЇНА" readonly>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Номер телефону</label>
+                        <input type="tel" name="phone" class="form-control bg-dark text-white border-secondary" 
+                               placeholder="+380XXXXXXXXX" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Населений пункт</label>
+                        <input type="text" name="city" class="form-control bg-dark text-white border-secondary" 
+                               placeholder="Київ, Дніпро, Львів..." required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">Відділення пошти / Адреса</label>
+                        <input type="text" name="address" class="form-control bg-dark text-white border-secondary" 
+                               placeholder="Нова Пошта №5 або адреса..." required>
+                    </div>
+                    
+                    <hr class="border-secondary my-4">
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <span class="fs-5 text-white">Разом до сплати:</span>
+                        <span class="fs-3 text-warning fw-extrabold">{{ total }} ₴</span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-warning w-100 fw-bold py-3 fs-5 shadow-sm">
+                        🚀 ПІДТВЕРДИТИ ЗАМОВЛЕННЯ
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5 shadow-sm cart-item-card">
+        <h1 class="display-1 text-muted opacity-25">🛒</h1>
+        <h3 class="text-muted mt-3">Кошик порожній...</h3>
+        <p class="text-muted">Час додати туди щось потужне!</p>
+        <a href="/" class="btn btn-warning px-5 fw-bold mt-3">ПЕРЕЙТИ ДО ТОВАРІВ</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
